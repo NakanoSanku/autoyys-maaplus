@@ -1,0 +1,21 @@
+# autoyys 配置。所有字段都可省略，省略时使用 src/autoyys/config.py 中的默认值。
+
+[device]
+adb_path = ""                # 留空 = 自动探测
+address = "127.0.0.1:16384"  # 留空 = 使用探测到的第一个设备
+
+[run]
+tasks = ["foster", "raid", "explore"]  # 默认提交的任务；执行顺序由优先级决定：寄养 > 突破 > 探索
+interval = 400                         # 默认 Tick 间隔（毫秒）
+debug_dir = "debug_out"                # 任务失败时的现场截图目录
+
+[explore]
+# 刷哪一章由模板 resource/image/explore/chapter.png 决定（当前是第二十八章）
+rounds = 3       # 探索几轮
+max_swipes = 8   # 连续向前滑这么多次都没有怪，就退出本轮
+
+[raid]
+max_battles = 0  # 0 = 打到没有目标或突破券用完
+
+[foster]
+every_hours = 6.0  # 启动时执行一次，之后每隔这么久再检查；0 = 只执行一次
